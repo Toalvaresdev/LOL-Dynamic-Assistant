@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mandatory transparency for Tauri v2 Desktop Overlay */
+html,
+body,
+#root {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* Applied automatically only when opened in a regular web browser (non-Tauri) */
+body.web-backdrop {
+  background-color: #070b14 !important;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(10, 200, 185, 0.08), transparent 36%),
+    radial-gradient(circle at 85% 0%, rgba(200, 170, 110, 0.08), transparent 38%) !important;
+  min-height: 100vh;
+}
+
+/* Prevent accidental text selection while dragging the HUD */
+[data-tauri-drag-region] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Sleek esports scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(51, 72, 115, 0.7);
+  border-radius: 9999px;
+}

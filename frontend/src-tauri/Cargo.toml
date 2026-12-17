@@ -1,0 +1,24 @@
+[package]
+name = "lol-dynamic-build-assistant"
+version = "1.1.0"
+description = "Lightweight transparent desktop overlay for League of Legends dynamic build recommendations"
+authors = ["LoL Dynamic Build Assistant"]
+edition = "2021"
+
+[lib]
+name = "lol_dynamic_build_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-global-shortcut = "2"
